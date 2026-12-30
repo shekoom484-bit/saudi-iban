@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>التحقق من الآيبان السعودي</title>
+    <meta name="description" content="أداة مجانية للتحقق من الآيبان السعودي (SA + ٢٢ خانة) بخوارزمية mod-97، وتفكيك رمز البنك ورقم الحساب. الحساب في المتصفح." />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Cpath d='M16 7l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9v-6z' fill='white'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>التحقق من الآيبان السعودي</h1>
+      <p class="muted">٢٤ خانة: SA ثم رقمي التحقق، ثم رمز البنك (خانتان)، ثم ١٨ خانة رقم الحساب.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <label>الآيبان
+          <input id="iban" placeholder="SA00 0000 0000 0000 0000 0000" dir="ltr" value="SA0380000000608010167519" maxlength="40" />
+        </label>
+        <p id="status" class="status"></p>
+        <ul id="errors" class="errors"></ul>
+        <div class="facts" id="facts"></div>
+        <button id="sample" class="ghost" type="button">جرّب آيباناً عشوائياً</button>
+      </section>
+
+      <section class="card">
+        <h2>معنى الخانات</h2>
+        <table>
+          <tbody>
+            <tr><td>SA</td><td>رمز الدولة، ثابت</td></tr>
+            <tr><td>الخانتان ٣–٤</td><td>أرقام التحقق، محسوبة بخوارزمية mod-97 على باقي الآيبان</td></tr>
+            <tr><td>الخانتان ٥–٦</td><td>رمز البنك عند ساما</td></tr>
+            <tr><td>الـ١٨ خانة الباقية</td><td>رقم الحساب، بيتقدم بأصفار لو أقصر من كده</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small">
+          الأداة بتتحقق من الطول ورمز الدولة والأرقام وأرقام التحقق — دي حسابات معيارية مش تخمين.
+          لكنها مش بتقول الآيبان لأي بنك: ساما مش بتنشر جدول ثابت للرموز، والجداول المتداولة على النت بتتناقض
+          في نسب الرموز للبنوك، فرمز البنك بيتعرض زي ما هو من غير اسم.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="https://github.com/shekoom484-bit/saudi-iban">الكود على GitHub</a> · مكتبة TypeScript بنفس المنطق،
+        بدون اعتماديات، ومع اختبارات. مفيش أي بيانات بتتسجل أو بتتبعت.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

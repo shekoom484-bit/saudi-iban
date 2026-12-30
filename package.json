@@ -1,0 +1,25 @@
+{
+  "name": "saudi-iban",
+  "version": "0.1.0",
+  "description": "التحقق من الآيبان السعودي (SA + 22 خانة) بخوارزمية mod-97 وتفكيك مكوناته — Saudi IBAN validator and parser, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["saudi", "saudi-arabia", "iban", "validator", "mod97", "banking", "arabic", "آيبان"],
+  "engines": { "node": ">=18" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "repository": { "type": "git", "url": "git+https://github.com/shekoom484-bit/saudi-iban.git" },
+  "homepage": "https://shekoom484-bit.github.io/saudi-iban/",
+  "bugs": { "url": "https://github.com/shekoom484-bit/saudi-iban/issues" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "node scripts/build-demo.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": { "esbuild": "^0.24.2", "typescript": "^5.7.2", "vitest": "^3.0.0", "@types/node": "^22.10.2" }
+}
