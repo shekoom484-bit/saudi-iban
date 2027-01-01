@@ -1,3 +1,5 @@
+[![CI](https://github.com/shekoom484-bit/saudi-iban/actions/workflows/ci.yml/badge.svg)](https://github.com/shekoom484-bit/saudi-iban/actions/workflows/ci.yml)
+
 # saudi-iban — التحقق من الآيبان السعودي
 
 **English summary:** Validate and parse Saudi IBANs: 24 characters, SA + check digits + 2-digit bank code + 18-digit account number, checked with the standard's own mod-97 (ISO 13616 / ISO 7064) arithmetic. Zero dependencies, works in Node and the browser, accepts spaced, lowercase and Arabic-Indic input. 10 tests and a 500-number cross-check against an independent IBAN library with 0 disagreements. It does not map bank codes to bank names, because the public tables contradict each other — that limit is stated instead of guessed.
